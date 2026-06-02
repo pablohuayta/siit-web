@@ -400,18 +400,20 @@ function setupProjectFormSubmit() {
             imageSize: imageSize
         };
 
-        // Save document to IndexedDB
+        // Guardar documento (errores de storage no bloquean el guardado del proyecto)
         if (file) {
-            await saveProjectFile(projId, file);
+            try { await saveProjectFile(projId, file); }
+            catch (err) { console.warn("Error subiendo documento:", err); }
         } else if (shouldDeleteCurrentFile) {
-            await deleteProjectFile(projId);
+            try { await deleteProjectFile(projId); } catch (_) {}
         }
 
-        // Save image to IndexedDB
+        // Guardar imagen (errores de storage no bloquean el guardado del proyecto)
         if (imageFile) {
-            await saveProjectImage(projId, imageFile);
+            try { await saveProjectImage(projId, imageFile); }
+            catch (err) { console.warn("Error subiendo imagen:", err); }
         } else if (shouldDeleteCurrentImage) {
-            await deleteProjectImage(projId);
+            try { await deleteProjectImage(projId); } catch (_) {}
         }
 
         if (id) {
@@ -425,7 +427,7 @@ function setupProjectFormSubmit() {
 
         saveSIITData("projects", data.projects);
         document.getElementById("modal-project").classList.remove("active");
-        
+
         // Refresh views
         renderAllContent();
         renderAdminDashboard();
