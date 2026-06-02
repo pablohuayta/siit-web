@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initAdminLogin();
     initAdminTabs();
     initCrudForms();
+    await checkAdminLoginState(); // Verificar si ya hay sesión activa (ej. recarga de página)
 });
 
 // SHA-256 Hashing helper using standard Web Crypto API
@@ -30,6 +31,7 @@ async function sha256(message) {
 
 /* ==========================================================================
    1. SECURE ACCESS CONTROL (LOGIN & SESSION)
+   Usa Supabase Auth cuando USE_CLOUD=true, hash local cuando USE_CLOUD=false.
    ========================================================================== */
 function initAdminLogin() {
     const loginForm = document.getElementById("admin-login-form");
@@ -49,23 +51,39 @@ function initAdminLogin() {
     // Form Submission
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const value = passwordInput.value;
-        const hashedVal = await sha256(value);
-        
-        if (hashedVal === ADMIN_PASSWORD_HASH) {
-            sessionStorage.setItem("siit_admin_logged", "true");
-            passwordInput.value = "";
+        const password = passwordInput.value;
+
+        if (CONFIG.USE_CLOUD) {
+            // Login con Supabase Auth (email en CONFIG.ADMIN_EMAIL + contraseña ingresada)
             errorMsg.style.display = "none";
-            checkAdminLoginState();
+            const { error } = await DB.signIn(CONFIG.ADMIN_EMAIL, password);
+            if (!error) {
+                passwordInput.value = "";
+                checkAdminLoginState();
+            } else {
+                errorMsg.style.display = "block";
+                passwordInput.value = "";
+                passwordInput.focus();
+            }
         } else {
-            errorMsg.style.display = "block";
-            passwordInput.value = "";
-            passwordInput.focus();
+            // Modo local: verificar hash SHA-256
+            const hashedVal = await sha256(password);
+            if (hashedVal === ADMIN_PASSWORD_HASH) {
+                sessionStorage.setItem("siit_admin_logged", "true");
+                passwordInput.value = "";
+                errorMsg.style.display = "none";
+                checkAdminLoginState();
+            } else {
+                errorMsg.style.display = "block";
+                passwordInput.value = "";
+                passwordInput.focus();
+            }
         }
     });
 
     // Logout
-    logoutBtn.addEventListener("click", () => {
+    logoutBtn.addEventListener("click", async () => {
+        await DB.signOut();
         sessionStorage.removeItem("siit_admin_logged");
         checkAdminLoginState();
     });
@@ -77,8 +95,17 @@ function initAdminLogin() {
 }
 
 // Checks state and toggles showing login card or dashboard panel
-function checkAdminLoginState() {
-    const isLogged = sessionStorage.getItem("siit_admin_logged") === "true";
+async function checkAdminLoginState() {
+    let isLogged = false;
+
+    if (CONFIG.USE_CLOUD) {
+        // Verificar sesión activa en Supabase
+        const session = await DB.getSession();
+        isLogged = !!session;
+    } else {
+        isLogged = sessionStorage.getItem("siit_admin_logged") === "true";
+    }
+
     const loginCard = document.getElementById("admin-login-card");
     const dashboardContainer = document.getElementById("admin-dashboard-container");
 

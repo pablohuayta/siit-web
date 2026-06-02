@@ -253,12 +253,33 @@ const DB = (() => {
     /* ------------------------------------------------------------------ */
     /*  PUBLIC API                                                          */
     /* ------------------------------------------------------------------ */
+    /*  AUTH (Supabase Auth)                                               */
+    /* ------------------------------------------------------------------ */
+    async function signIn(email, password) {
+        if (!CONFIG.USE_CLOUD) return { error: null }; // modo local siempre OK
+        const { data, error } = await _sb().auth.signInWithPassword({ email, password });
+        return { data, error };
+    }
+
+    async function signOut() {
+        if (!CONFIG.USE_CLOUD) return;
+        await _sb().auth.signOut();
+    }
+
+    async function getSession() {
+        if (!CONFIG.USE_CLOUD) return null;
+        const { data } = await _sb().auth.getSession();
+        return data?.session || null;
+    }
+
+    /* ------------------------------------------------------------------ */
     return {
         init,
         getData,
         saveCollection,
         saveFile,   getFile,   deleteFile,  getFileURL,
-        saveImage,  getImage,  deleteImage, getImageURL
+        saveImage,  getImage,  deleteImage, getImageURL,
+        signIn, signOut, getSession
     };
 
 })();
