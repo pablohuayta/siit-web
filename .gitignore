@@ -2,9 +2,8 @@
 # SIIT Web Portal — .gitignore
 # =====================================================
 
-# Credenciales y configuración sensible
-# config.js contiene la SUPABASE_ANON_KEY — NUNCA subir al repo público
-js/config.js
+# config.js NO se excluye — la anon key de Supabase es segura para exponer públicamente
+# js/config.js
 
 # macOS
 .DS_Store
