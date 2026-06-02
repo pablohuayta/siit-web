@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIIT - Systems Investigation and Innovation Team & IT</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Semillero de Investigación SYSTEMS INVESTIGATION AND INNOVATION TEAM & IT (SIIT) de la Escuela Profesional de Ingeniería de Sistemas de la Universidad Nacional de Huancavelica.">
+    <meta name="keywords" content="SIIT, UNH, Universidad Nacional de Huancavelica, Semillero de Investigacion, Ingenieria de Sistemas, Automatizacion, Telecomunicaciones, Gestion de TI">
+    <meta name="author" content="SIIT - UNH">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+<body class="dark-theme">
+    
+    <!-- Ambient Background Lights (Glowing Orbs) -->
+    <div class="ambient-glow" id="glow-orb-1"></div>
+    <div class="ambient-glow" id="glow-orb-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <a href="#home" class="logo-link" id="nav-logo-link">
+                <!-- Smart Logo: Attempts to load assets/logo.png, falls back to styled CSS logo -->
+                <img src="./assets/logo.png" id="logo-img" class="logo-img" alt="SIIT Logo" onerror="this.style.display='none'; document.getElementById('logo-text-backup').style.display='flex';">
+                <div id="logo-text-backup" class="logo-text-container" style="display: none;">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-title">SIIT<span class="logo-accent">&bull;</span>UNH</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-item active" id="link-home" data-translate="nav_home">Inicio</a>
+                <a href="#about" class="nav-item" id="link-about" data-translate="nav_about">Nosotros</a>
+                <a href="#projects" class="nav-item" id="link-projects" data-translate="nav_projects">Proyectos</a>
+                <a href="#publications" class="nav-item" id="link-publications" data-translate="nav_publications">Publicaciones</a>
+                <a href="#activities" class="nav-item" id="link-activities" data-translate="nav_activities">Actividades</a>
+                <a href="#team" class="nav-item" id="link-team" data-translate="nav_team">Equipo</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <button class="lang-btn active" id="btn-lang-es">ES</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" id="btn-lang-en">EN</button>
+                </div>
+                
+                <!-- Dark/Light Theme Toggle -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+                    <span class="theme-icon-sun">☀️</span>
+                    <span class="theme-icon-moon">🌙</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container (SPA) -->
+    <main class="main-content" id="main-content">
+        
+        <!-- SECTION 1: HOME / HERO -->
+        <section id="home" class="spa-section active-section">
+            <div class="container hero-container">
+                <div class="hero-text-block">
+                    <span class="hero-badge" data-translate="hero_tagline" id="hero-tagline">Semillero de Investigación de la UNH</span>
+                    <h1 class="hero-title" data-translate="hero_title" id="hero-title">Systems Investigation and Innovation Team & IT</h1>
+                    <p class="hero-desc" data-translate="hero_desc" id="hero-desc">Fomentando el avance científico y tecnológico en la Universidad Nacional de Huancavelica a través de la automatización, telecomunicaciones y gestión estratégica de tecnologías de información.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary" data-translate="hero_btn_explore" id="hero-btn-explore">Explorar Proyectos</a>
+                        <a href="#about" class="btn btn-secondary" data-translate="hero_btn_contact" id="hero-btn-contact">Ver Resolución</a>
+                    </div>
+                </div>
+                <div class="hero-visual-block">
+                    <div class="hero-cube-container">
+                        <div class="glowing-cube">
+                            <div class="cube-face cube-front">SIIT</div>
+                            <div class="cube-face cube-back">UNH</div>
+                            <div class="cube-face cube-left">IT</div>
+                            <div class="cube-face cube-right">SISTEMAS</div>
+                            <div class="cube-face cube-top">INVESTIGACIÓN</div>
+                            <div class="cube-face cube-bottom">INNOVACIÓN</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Stats Section -->
+            <div class="stats-bar">
+                <div class="container stats-container">
+                    <div class="stat-card">
+                        <span class="stat-number" id="stat-count-members">6</span>
+                        <span class="stat-label" data-translate="stat_members">Miembros Activos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="stat-count-projects">0</span>
+                        <span class="stat-label" data-translate="stat_projects">Proyectos en Desarrollo</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="stat-count-publications">0</span>
+                        <span class="stat-label" data-translate="stat_publications">Publicaciones Científicas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label" data-translate="stat_lines">Líneas de Investigación</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT / RESOLUTION -->
+        <section id="about" class="spa-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="about_title">Sobre Nosotros</h2>
+                    <p class="section-subtitle" data-translate="about_subtitle">Semillero de Investigación en Ingeniería de Sistemas</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p data-translate="about_desc_1">El grupo de Semilleros de Investigación **"SYSTEMS INVESTIGATION AND INNOVATION TEAM & IT" (SIIT)** fue establecido formalmente mediante la Resolución Rectoral N° 0069-2026-R-UNH de la Universidad Nacional de Huancavelica.</p>
+                        <br>
+                        <p data-translate="about_desc_2">Adscrito a la Escuela Profesional de Ingeniería de Sistemas bajo la Facultad de Ingeniería Electrónica-Sistemas, nuestro propósito fundamental es capacitar, motivar y liderar a estudiantes de pregrado en la formulación, desarrollo y publicación de proyectos de base tecnológica que impacten positivamente a la sociedad y la región de Huancavelica.</p>
+                        
+                        <h3 class="about-lines-title" data-translate="about_lines_title">Nuestras Líneas de Investigación</h3>
+                        <div class="lines-container">
+                            <div class="line-card">
+                                <div class="line-icon">🤖</div>
+                                <h4 data-translate="line_auto_title">Automatización</h4>
+                                <p data-translate="line_auto_desc">Diseño y despliegue de sistemas ciberfísicos, robótica aplicada y automatización de procesos agrícolas e industriales.</p>
+                            </div>
+                            <div class="line-card">
+                                <div class="line-icon">📡</div>
+                                <h4 data-translate="line_comm_title">Comunicación</h4>
+                                <p data-translate="line_comm_desc">Estudio e implementación de redes de sensores inalámbricos, IoT, protocolos de transmisión y telecomunicaciones avanzadas.</p>
+                            </div>
+                            <div class="line-card">
+                                <div class="line-icon">🛡️</div>
+                                <h4 data-translate="line_it_title">Gestión de TI</h4>
+                                <p data-translate="line_it_desc">Gobernanza digital, seguridad de la información, auditoría de sistemas e innovación en plataformas de software.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-resolution">
+                        <div class="resolution-card">
+                            <div class="res-badge" data-translate="about_res_badge">Reconocimiento Oficial</div>
+                            <h3 data-translate="about_res_title">Resolución N° 0069-2026-R-UNH</h3>
+                            <p class="res-meta">Huancavelica, 03 de febrero de 2026</p>
+                            <p data-translate="about_res_desc">Documento oficial del Rectorado de la UNH emitido el 3 de febrero de 2026, mediante el cual se aprueba y reconoce formalmente la constitución del semillero.</p>
+                            
+                            <div class="res-highlights">
+                                <div class="res-hl-item">
+                                    <strong>Mentor:</strong> Dr. Alex Sandro Landeo Quispe
+                                </div>
+                                <div class="res-hl-item">
+                                    <strong>Coordinador:</strong> Est. Álvaro Angel Bujaico Huayhua
+                                </div>
+                                <div class="res-hl-item">
+                                    <strong>Estudiantes Semilla:</strong> Omar Uriel Capcha, Maycol Cruz, Pablo Orlando Huayta, Kevin Matamoros.
+                                </div>
+                            </div>
+                            
+                            <!-- Link directly to the resolution PDF in the root directory -->
+                            <a href="./RESOLUCIÓN N  0069-2026-R-UNH - Listo (2).pdf" target="_blank" class="btn btn-primary res-btn" id="btn-view-resolution" data-translate="about_res_btn">Ver PDF de Resolución</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROJECTS -->
+        <section id="projects" class="spa-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="projects_title">Proyectos de Investigación</h2>
+                    <p class="section-subtitle" data-translate="projects_subtitle">Desarrollos tecnológicos con impacto real</p>
+                </div>
+                
+                <div class="projects-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="projects-search" placeholder="Buscar proyectos..." data-translate-placeholder="projects_search_placeholder">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="filter-bar" id="projects-filters">
+                        <button class="filter-btn active" data-filter="all" data-translate="projects_filter_all">Todos</button>
+                        <button class="filter-btn" data-filter="auto" data-translate="projects_filter_auto">Automatización</button>
+                        <button class="filter-btn" data-filter="comm" data-translate="projects_filter_comm">Comunicación</button>
+                        <button class="filter-btn" data-filter="it" data-translate="projects_filter_it">Gestión de TI</button>
+                    </div>
+                </div>
+                
+                <div class="projects-grid" id="projects-grid-content">
+                    <!-- Projects dynamic content injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PUBLICATIONS -->
+        <section id="publications" class="spa-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="pub_title">Publicaciones Científicas</h2>
+                    <p class="section-subtitle" data-translate="pub_subtitle">Contribución al conocimiento académico y científico</p>
+                </div>
+                
+                <div class="publications-list" id="publications-list-content">
+                    <!-- Publications dynamic content injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ACTIVITIES -->
+        <section id="activities" class="spa-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="act_title">Actividades y Noticias</h2>
+                    <p class="section-subtitle" data-translate="act_subtitle">¿Qué estamos haciendo hoy en SIIT?</p>
+                </div>
+                
+                <h3 class="timeline-title" data-translate="act_timeline_title">Línea de Tiempo de Hitos</h3>
+                <div class="timeline" id="activities-timeline-content">
+                    <!-- Activities dynamic timeline injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: TEAM -->
+        <section id="team" class="spa-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="team_title">Nuestro Equipo</h2>
+                    <p class="section-subtitle" data-translate="team_subtitle">Talento y dedicación académica</p>
+                </div>
+                
+                <div class="team-grid" id="team-grid-content">
+                    <!-- Team dynamic cards injected here -->
+                </div>
+            </div>
+        </section>
+
+    <!-- CRUD Modals (Moved to admin.html, only Detail modal remains public) -->
+
+    <!-- 4. Project Detail View Modal (Public) -->
+    <div class="modal" id="modal-project-detail">
+        <div class="modal-content glass detail-modal">
+            <div class="modal-header">
+                <span class="detail-badge" id="detail-project-badge">Automatización</span>
+                <button class="btn-close-modal" id="modal-detail-close">&times;</button>
+            </div>
+            <!-- Cover image banner -->
+            <div id="detail-project-image-wrap" class="detail-cover-wrap" style="display:none;">
+                <img id="detail-project-image" src="" alt="" class="detail-cover-img">
+            </div>
+            <div id="detail-project-placeholder" class="detail-cover-placeholder" style="display:none;"></div>
+            <div class="modal-body">
+                <h2 class="detail-title" id="detail-project-title">Título del Proyecto</h2>
+                <div class="detail-meta">
+                    <div class="detail-meta-item">
+                        <span class="meta-icon">👥</span>
+                        <div>
+                            <span class="meta-label" data-translate="project_authors">Autores</span>
+                            <span class="meta-val" id="detail-project-authors">Autores del proyecto...</span>
+                        </div>
+                    </div>
+                    <div class="detail-meta-item">
+                        <span class="meta-icon">📅</span>
+                        <div>
+                            <span class="meta-label" data-translate="project_date">Fecha de Inicio</span>
+                            <span class="meta-val" id="detail-project-date">2026-05-15</span>
+                        </div>
+                    </div>
+                    <div class="detail-meta-item">
+                        <span class="meta-icon">🛡️</span>
+                        <div>
+                            <span class="meta-label" data-translate="field_status">Estado</span>
+                            <span class="meta-val" id="detail-project-status">Activo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-description-block">
+                    <p id="detail-project-desc">Descripción larga y detallada del proyecto...</p>
+                </div>
+
+                <!-- Document Preview and Download Area -->
+                <div id="detail-project-document-section" class="project-document-section" style="display: none; margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 24px;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 16px;" data-translate="preview_title">Previsualización del Documento</h3>
+                    
+                    <!-- Inline PDF Preview (iframe) -->
+                    <div id="detail-project-pdf-preview" class="pdf-preview-container" style="display: none; margin-bottom: 20px;">
+                        <iframe id="detail-project-pdf-iframe" src="" style="width: 100%; height: 500px; border: 1px solid var(--glass-border); border-radius: var(--border-radius-sm);" frameborder="0"></iframe>
+                    </div>
+
+                    <!-- DOCX File Info Card -->
+                    <div id="detail-project-docx-preview" class="docx-preview-card glass" style="display: none; padding: 20px; align-items: center; justify-content: space-between; border: 1px solid var(--glass-border); border-radius: var(--border-radius-sm); margin-bottom: 20px; gap: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; overflow: hidden; max-width: 65%;">
+                            <span style="font-size: 2.2rem;">📝</span>
+                            <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <h4 id="detail-project-docx-name" style="font-size: 1rem; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis;">archivo.docx</h4>
+                                <span id="detail-project-docx-size" style="font-size: 0.8rem; color: var(--text-muted);">1.2 MB</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 35%; text-align: right;" data-translate="preview_not_available">La previsualización en vivo no está disponible para archivos DOCX. Puedes descargar el documento para leerlo.</p>
+                    </div>
+
+                    <!-- General Download Action Button -->
+                    <div style="display: flex; justify-content: flex-start;">
+                        <a href="#" id="btn-detail-project-download" class="btn btn-primary btn-icon" style="text-decoration: none;" download>
+                            <span>📥</span> <span data-translate="btn_download_file">Descargar Documento</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-end">
+                <button class="btn btn-secondary" id="modal-detail-btn-close" data-translate="btn_close">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="./assets/logo.png" id="footer-logo-img" class="logo-img" alt="SIIT Logo" onerror="this.style.display='none'; document.getElementById('footer-logo-text-backup').style.display='flex';">
+                    <div id="footer-logo-text-backup" class="logo-text-container" style="display: none;">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-title">SIIT<span class="logo-accent">&bull;</span>UNH</span>
+                    </div>
+                </div>
+                <p class="footer-desc" data-translate="footer_disclaimer">Portal web de desarrollo y divulgación académica y científica.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#home" data-translate="nav_home">Inicio</a>
+                    <a href="#about" data-translate="nav_about">Nosotros</a>
+                    <a href="#projects" data-translate="nav_projects">Proyectos</a>
+                </div>
+                <p class="footer-copy" data-translate="footer_rights">&copy; 2026 SIIT - Universidad Nacional de Huancavelica. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- 1. Supabase JS Client (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <!-- 2. Configuración (credenciales, excluido de git) -->
+    <script src="./js/config.js"></script>
+    <!-- 3. Capa de abstracción de BD (local ↔ Supabase) -->
+    <script src="./js/db.js"></script>
+    <!-- 4. Datos y traducciones -->
+    <script src="./js/data.js"></script>
+    <!-- 5. Lógica principal -->
+    <script src="./js/app.js"></script>
+</body>
+</html>

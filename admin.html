@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - SIIT UNH</title>
+    
+    <!-- Robots Meta to prevent search engines from indexing the admin panel -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+<body class="dark-theme">
+    
+    <!-- Ambient Background Lights (Glowing Orbs) -->
+    <div class="ambient-glow" id="glow-orb-1"></div>
+    <div class="ambient-glow" id="glow-orb-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link" id="nav-logo-link">
+                <img src="./assets/logo.png" id="logo-img" class="logo-img" alt="SIIT Logo" onerror="this.style.display='none'; document.getElementById('logo-text-backup').style.display='flex';">
+                <div id="logo-text-backup" class="logo-text-container" style="display: none;">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-title">SIIT<span class="logo-accent">&bull;</span>UNH</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-item nav-admin-btn">← Volver al Sitio Web</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <button class="lang-btn active" id="btn-lang-es">ES</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" id="btn-lang-en">EN</button>
+                </div>
+                
+                <!-- Dark/Light Theme Toggle -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+                    <span class="theme-icon-sun">☀️</span>
+                    <span class="theme-icon-moon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content" style="padding-top: 120px; min-height: calc(100vh - 200px); display: flex; flex-direction: column; justify-content: center;">
+        <div class="container" style="width: 100%;">
+            
+            <!-- 1. Secure Login State Overlay -->
+            <div class="admin-login-card" id="admin-login-card">
+                <div class="lock-icon">🔒</div>
+                <h2 data-translate="admin_login_title">Acceso Administrativo</h2>
+                <p data-translate="admin_login_desc">Ingresa la contraseña de seguridad para gestionar los proyectos, publicaciones y actividades.</p>
+                <form id="admin-login-form" class="admin-login-form">
+                    <div class="form-group password-group">
+                        <input type="password" id="admin-password-input" placeholder="Ingresa la contraseña..." data-translate-placeholder="admin_pass_placeholder" required>
+                        <button type="button" class="btn-toggle-password" id="btn-toggle-password">👁️</button>
+                    </div>
+                    <p class="login-error-msg" id="login-error-msg" data-translate="admin_err_pass" style="display:none;">Contraseña incorrecta. Por favor intente de nuevo.</p>
+                    <button type="submit" class="btn btn-primary w-100" data-translate="btn_login">Iniciar Sesión</button>
+                </form>
+            </div>
+
+            <!-- 2. Authenticated Admin Dashboard -->
+            <div class="admin-dashboard-container" id="admin-dashboard-container" style="display: none;">
+                <div class="admin-dashboard-header">
+                    <div class="admin-welcome-text">
+                        <h2 data-translate="admin_welcome">Bienvenido, Administrador de SIIT</h2>
+                        <p data-translate="admin_subtitle">Administra los contenidos dinámicos del portal</p>
+                    </div>
+                    <div class="admin-header-actions">
+                        <button class="btn btn-secondary btn-icon" id="admin-btn-export">
+                            <span>📥</span> <span data-translate="btn_export">Exportar Datos JSON</span>
+                        </button>
+                        <button class="btn btn-danger btn-icon" id="admin-btn-logout">
+                            <span>🔒</span> <span data-translate="btn_logout">Cerrar Sesión</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="projects" data-translate="admin_tab_projects">Proyectos</button>
+                    <button class="admin-tab-btn" data-tab="publications" data-translate="admin_tab_pubs">Publicaciones</button>
+                    <button class="admin-tab-btn" data-tab="activities" data-translate="admin_tab_acts">Actividades</button>
+                </div>
+
+                <!-- Dynamic Tables for CRUD -->
+                <div class="admin-tab-content">
+                    <!-- Projects CRUD Table -->
+                    <div class="admin-tab-pane active" id="admin-pane-projects">
+                        <div class="pane-action-bar">
+                            <button class="btn btn-primary btn-icon" id="btn-add-project">
+                                <span>+</span> <span data-translate="btn_add">Agregar Nuevo</span>
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th data-translate="admin_col_title">Título</th>
+                                        <th data-translate="field_line">Línea de Investigación</th>
+                                        <th data-translate="admin_col_status">Estado</th>
+                                        <th data-translate="admin_col_actions">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-projects-table-body">
+                                    <!-- Dynamic entries -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Publications CRUD Table -->
+                    <div class="admin-tab-pane" id="admin-pane-publications">
+                        <div class="pane-action-bar">
+                            <button class="btn btn-primary btn-icon" id="btn-add-publication">
+                                <span>+</span> <span data-translate="btn_add">Agregar Nuevo</span>
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th data-translate="admin_col_title">Título</th>
+                                        <th data-translate="field_authors">Autores / Integrantes</th>
+                                        <th data-translate="admin_col_date">Fecha</th>
+                                        <th data-translate="admin_col_actions">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-publications-table-body">
+                                    <!-- Dynamic entries -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Activities CRUD Table -->
+                    <div class="admin-tab-pane" id="admin-pane-activities">
+                        <div class="pane-action-bar">
+                            <button class="btn btn-primary btn-icon" id="btn-add-activity">
+                                <span>+</span> <span data-translate="btn_add">Agregar Nuevo</span>
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th data-translate="admin_col_title">Título</th>
+                                        <th data-translate="admin_col_date">Fecha</th>
+                                        <th data-translate="admin_col_actions">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-activities-table-body">
+                                    <!-- Dynamic entries -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CRUD Modals (Hidden by default, shown via JS) -->
+    <!-- 1. Project Form Modal -->
+    <div class="modal" id="modal-project">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-project-title" data-translate="admin_form_add_proj">Agregar Proyecto</h3>
+                <button class="btn-close-modal" id="modal-project-close">&times;</button>
+            </div>
+            <form id="form-project">
+                <input type="hidden" id="project-form-id">
+                <div class="modal-body">
+                    
+                    <div class="form-section-title" data-translate="admin_fields_general">Información General</div>
+                    <div class="form-row">
+                        <div class="form-group w-50">
+                            <label for="project-form-line" data-translate="field_line">Línea de Investigación</label>
+                            <select id="project-form-line" required>
+                                <option value="auto">Automatización</option>
+                                <option value="comm">Comunicación</option>
+                                <option value="it">Gestión de TI</option>
+                            </select>
+                        </div>
+                        <div class="form-group w-50">
+                            <label for="project-form-status" data-translate="field_status">Estado</label>
+                            <select id="project-form-status" required>
+                                <option value="active">En Curso</option>
+                                <option value="completed">Finalizado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group w-50">
+                            <label for="project-form-authors" data-translate="field_authors">Autores / Integrantes</label>
+                            <input type="text" id="project-form-authors" required>
+                        </div>
+                        <div class="form-group w-50">
+                            <label for="project-form-date" data-translate="field_date">Fecha de Inicio</label>
+                            <input type="date" id="project-form-date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label for="project-form-image-file" data-translate="field_image">Imagen de Portada del Proyecto (JPG / PNG / WEBP)</label>
+                        <input type="file" id="project-form-image-file" accept=".jpg,.jpeg,.png,.webp" style="padding: 8px 0; border: none; background: none; width: 100%;">
+                        <small class="form-hint" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;" data-translate="field_image_hint">Selecciona una imagen para mostrar en la tarjeta del proyecto (recomendado: 800×450 px).</small>
+                    </div>
+
+                    <div id="project-form-current-image-container" class="glass" style="display: none; padding: 10px 14px; border-radius: var(--border-radius-sm); margin-top: 12px; align-items: center; justify-content: space-between; border: 1px solid var(--glass-border); gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img id="project-form-current-image-preview" src="" alt="preview" style="width: 72px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--glass-border);">
+                            <div>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;" data-translate="field_image_current">Imagen actual:</span>
+                                <span id="project-form-current-image-name" style="font-size: 0.85rem; font-weight: 500; color: var(--text-primary);">imagen.jpg</span>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-project-form-remove-image" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.75rem;" data-translate="btn_remove_image">Quitar Imagen</button>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label for="project-form-file" data-translate="field_file">Documento del Proyecto (PDF / DOCX)</label>
+                        <input type="file" id="project-form-file" accept=".pdf,.docx" style="padding: 8px 0; border: none; background: none; width: 100%;">
+                        <small class="form-hint" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;" data-translate="field_file_hint">Selecciona un archivo PDF o DOCX para adjuntar al proyecto.</small>
+                    </div>
+
+                    <div id="project-form-current-file-container" class="glass" style="display: none; padding: 12px 16px; border-radius: var(--border-radius-sm); margin-top: 12px; align-items: center; justify-content: space-between; border: 1px solid var(--glass-border); gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 75%;">
+                            <span style="font-size: 1.1rem;">📄</span>
+                            <div style="overflow: hidden; text-overflow: ellipsis;">
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;" data-translate="field_file_current">Archivo actual:</span>
+                                <a href="#" id="project-form-current-file-link" style="color: var(--accent-cyan); font-weight: 500; font-size: 0.9rem; text-decoration: underline;" target="_blank">documento.pdf</a>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-project-form-remove-file" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.75rem;" data-translate="btn_remove_file">Quitar Archivo</button>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-row">
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_es">Contenido en Español</div>
+                            <div class="form-group">
+                                <label for="project-form-title-es" data-translate="field_title_es">Título (Español)</label>
+                                <input type="text" id="project-form-title-es" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="project-form-desc-es" data-translate="field_desc_es">Descripción (Español)</label>
+                                <textarea id="project-form-desc-es" rows="4" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_en">Contenido en Inglés</div>
+                            <div class="form-group">
+                                <label for="project-form-title-en" data-translate="field_title_en">Título (Inglés)</label>
+                                <input type="text" id="project-form-title-en" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="project-form-desc-en" data-translate="field_desc_en">Descripción (Inglés)</label>
+                                <textarea id="project-form-desc-en" rows="4" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-project-cancel" data-translate="btn_cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-translate="btn_save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Publication Form Modal -->
+    <div class="modal" id="modal-publication">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-publication-title" data-translate="admin_form_add_pub">Agregar Publicación</h3>
+                <button class="btn-close-modal" id="modal-pub-close">&times;</button>
+            </div>
+            <form id="form-publication">
+                <input type="hidden" id="pub-form-id">
+                <div class="modal-body">
+                    
+                    <div class="form-section-title" data-translate="admin_fields_general">Información General</div>
+                    <div class="form-row">
+                        <div class="form-group w-50">
+                            <label for="pub-form-authors" data-translate="field_authors">Autores</label>
+                            <input type="text" id="pub-form-authors" required>
+                        </div>
+                        <div class="form-group w-50">
+                            <label for="pub-form-date" data-translate="field_date">Fecha de Publicación</label>
+                            <input type="date" id="pub-form-date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group w-50">
+                            <label for="pub-form-journal" data-translate="pub_journal">Revista / Conferencia</label>
+                            <input type="text" id="pub-form-journal" required>
+                        </div>
+                        <div class="form-group w-50">
+                            <label for="pub-form-link" data-translate="field_link">Enlace (URL / PDF)</label>
+                            <input type="text" id="pub-form-link">
+                        </div>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-row">
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_es">Contenido en Español</div>
+                            <div class="form-group">
+                                <label for="pub-form-title-es" data-translate="field_title_es">Título (Español)</label>
+                                <input type="text" id="pub-form-title-es" required>
+                            </div>
+                        </div>
+
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_en">Contenido en Inglés</div>
+                            <div class="form-group">
+                                <label for="pub-form-title-en" data-translate="field_title_en">Título (Inglés)</label>
+                                <input type="text" id="pub-form-title-en" required>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-pub-cancel" data-translate="btn_cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-translate="btn_save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Activity Form Modal -->
+    <div class="modal" id="modal-activity">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-activity-title" data-translate="admin_form_add_act">Agregar Actividad</h3>
+                <button class="btn-close-modal" id="modal-act-close">&times;</button>
+            </div>
+            <form id="form-activity">
+                <input type="hidden" id="act-form-id">
+                <div class="modal-body">
+                    
+                    <div class="form-section-title" data-translate="admin_fields_general">Información General</div>
+                    <div class="form-row">
+                        <div class="form-group w-50">
+                            <label for="act-form-date" data-translate="field_date">Fecha</label>
+                            <input type="date" id="act-form-date" required>
+                        </div>
+                        <div class="form-group w-50">
+                            <label for="act-form-image" data-translate="field_image">URL de Imagen</label>
+                            <input type="text" id="act-form-image">
+                        </div>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-row">
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_es">Contenido en Español</div>
+                            <div class="form-group">
+                                <label for="act-form-title-es" data-translate="field_title_es">Título (Español)</label>
+                                <input type="text" id="act-form-title-es" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="act-form-desc-es" data-translate="field_desc_es">Descripción (Español)</label>
+                                <textarea id="act-form-desc-es" rows="4" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-col w-50">
+                            <div class="form-section-title" data-translate="admin_fields_en">Contenido en Inglés</div>
+                            <div class="form-group">
+                                <label for="act-form-title-en" data-translate="field_title_en">Título (Inglés)</label>
+                                <input type="text" id="act-form-title-en" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="act-form-desc-en" data-translate="field_desc_en">Descripción (Inglés)</label>
+                                <textarea id="act-form-desc-en" rows="4" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-act-cancel" data-translate="btn_cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-translate="btn_save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="./assets/logo.png" id="footer-logo-img" class="logo-img" alt="SIIT Logo" onerror="this.style.display='none'; document.getElementById('footer-logo-text-backup').style.display='flex';">
+                    <div id="footer-logo-text-backup" class="logo-text-container" style="display: none;">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-title">SIIT<span class="logo-accent">&bull;</span>UNH</span>
+                    </div>
+                </div>
+                <p class="footer-desc" data-translate="footer_disclaimer">Portal web de desarrollo y divulgación académica y científica.</p>
+            </div>
+            <div class="footer-right">
+                <p class="footer-copy" data-translate="footer_rights">&copy; 2026 SIIT - Universidad Nacional de Huancavelica. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- 1. Supabase JS Client (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <!-- 2. Configuración (credenciales, excluido de git) -->
+    <script src="./js/config.js"></script>
+    <!-- 3. Capa de abstracción de BD (local ↔ Supabase) -->
+    <script src="./js/db.js"></script>
+    <!-- 4. Datos y traducciones -->
+    <script src="./js/data.js"></script>
+    <!-- 5. Panel de administración -->
+    <script src="./js/admin.js"></script>
+    <!-- 6. Lógica principal -->
+    <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Instrucciones para Imágenes y Logos del Semillero SIIT:
+
+1. Logotipo del Semillero:
+   - Coloque la imagen de su logo en esta carpeta con el nombre "logo.png".
+   - El sitio web la cargará automáticamente. Si no existe, se mostrará un logotipo de texto por defecto ("⚡ SIIT • UNH").
+
+2. Fotos del Equipo (Asesor, Coordinador y Estudiantes):
+   - Puede reemplazar las fotos del equipo en esta carpeta. Los nombres por defecto configurados en `js/data.js` son:
+     - Asesor: mentor.jpg
+     - Coordinador: alvaro.jpg
+     - Pablo: pablo.jpg
+     - Omar: omar.jpg
+     - Maycol: maycol.jpg
+     - Kevin: kevin.jpg
+   - Si no coloca imágenes, la web mostrará un avatar de silueta por defecto automáticamente.
